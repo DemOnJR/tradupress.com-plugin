@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@500&display=block" rel="stylesheet">
+<style>
+  /* Designed at 772x250; --k scales everything for the 1544x500 retina version. */
+  :root { --k: 1; --brand: #2457f5; --ink: #0b1220; --mute: #556070; --line: #e4e8ee; }
+  html, body { margin: 0; width: calc(772px * var(--k)); height: calc(250px * var(--k)); background: #fff; overflow: hidden; }
+  body { position: relative; font-family: "Hanken Grotesk", sans-serif; color: var(--ink); }
+  .wordmark {
+    position: absolute; left: calc(44px * var(--k)); top: calc(30px * var(--k));
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-variation-settings: "opsz" 24;
+    font-size: calc(19px * var(--k)); letter-spacing: -0.03em;
+  }
+  h1 {
+    position: absolute; left: calc(44px * var(--k)); top: calc(68px * var(--k)); margin: 0;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-variation-settings: "opsz" 96;
+    font-size: calc(54px * var(--k)); line-height: .98; letter-spacing: -0.04em;
+  }
+  h1 .hl {
+    display: inline-block; background: var(--brand); color: #fff;
+    border-radius: .18em; padding: 0 .14em .06em; margin: 0 .02em;
+  }
+  p {
+    position: absolute; left: calc(46px * var(--k)); bottom: calc(30px * var(--k)); margin: 0;
+    font-size: calc(15.5px * var(--k)); font-weight: 500; color: var(--mute); letter-spacing: -0.005em;
+  }
+  /* The same greeting, already translated: a quiet column on the right. */
+  .langs {
+    position: absolute; right: calc(44px * var(--k)); top: calc(34px * var(--k)); bottom: calc(30px * var(--k));
+    display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-variation-settings: "opsz" 24;
+    font-size: calc(17px * var(--k)); letter-spacing: -0.02em; color: var(--ink);
+  }
+  .langs span { display: flex; align-items: baseline; gap: calc(10px * var(--k)); }
+  .langs small {
+    font-family: "Hanken Grotesk", sans-serif; font-weight: 500; font-size: calc(11px * var(--k));
+    letter-spacing: .06em; color: var(--mute); text-transform: uppercase;
+  }
+  .langs .on { color: var(--brand); }
+  .rule { position: absolute; right: calc(178px * var(--k)); top: calc(34px * var(--k)); bottom: calc(30px * var(--k)); width: 1px; background: var(--line); }
+</style></head>
+<body>
+  <div class="wordmark">Tradu</div>
+  <h1>Say <span class="hl">Bonjour</span><br>to every visitor</h1>
+  <p>Translate your whole WordPress site. Keep every translation.</p>
+  <div class="rule"></div>
+  <div class="langs">
+    <span>Hello <small>en</small></span>
+    <span class="on">Bonjour <small>fr</small></span>
+    <span>Hallo <small>de</small></span>
+    <span>Hola <small>es</small></span>
+    <span>Ciao <small>it</small></span>
+  </div>
+</body></html>

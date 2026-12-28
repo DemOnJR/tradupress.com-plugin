@@ -1,0 +1,26 @@
+# Files that never go into the WordPress.org release zip (read by bin/build-zip.py).
+.distignore
+.git
+.gitignore
+.gitattributes
+.github
+.DS_Store
+Thumbs.db
+README.md
+*.log
+*.tmp
+node_modules
+tests
+bin
+dist
+# AI-tool / editor files
+CLAUDE.md
+AGENTS.md
+.claude
+.cursor
+.cursorrules
+.aider*
+.vscode
+.idea
+# Development-only offline test engine (enabled by TRADUPRESS_DEV_ENGINES)
+includes/engines/class-engine-pseudo.php

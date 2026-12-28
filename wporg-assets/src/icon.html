@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=block" rel="stylesheet">
+<style>
+  :root { --s: 256px; --brand: #2457f5; --ink: #0b1220; }
+  html, body { margin: 0; width: var(--s); height: var(--s); background: #fff; overflow: hidden; }
+  .tile {
+    position: absolute; inset: calc(var(--s) * .07);
+    background: var(--brand);
+    /* A speech bubble: every corner round except the one the voice comes from. */
+    border-radius: calc(var(--s) * .22) calc(var(--s) * .22) calc(var(--s) * .22) calc(var(--s) * .05);
+    display: grid; place-items: center;
+  }
+  .mark {
+    font-family: "Bricolage Grotesque", sans-serif; font-weight: 800;
+    font-variation-settings: "opsz" 96;
+    color: #fff; font-size: calc(var(--s) * .58); letter-spacing: 0; line-height: 1;
+    transform: translateY(-0.04em);
+  }
+</style></head>
+<body><div class="tile"><span class="mark">T</span></div></body></html>

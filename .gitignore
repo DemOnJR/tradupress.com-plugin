@@ -1,0 +1,9 @@
+# Build output and release zips
+/dist/
+*.zip
+*.log
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
