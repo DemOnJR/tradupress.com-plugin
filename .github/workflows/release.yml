@@ -1,0 +1,76 @@
+# A pushed tag vX.Y.Z makes the GitHub release, then sends the same zip to WordPress.org once a maintainer approves
+# (environment "wordpress-org", which holds SVN_USERNAME and SVN_PASSWORD). How to release: CONTRIBUTING.md.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  github:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.info.outputs.version }}
+      on_wporg: ${{ steps.info.outputs.on_wporg }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the version
+        id: info
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::The tag is not on main"; exit 1; }
+          python3 -I bin/release-info.py "$version" > notes.md
+          code="$(curl -sS -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/tradu/tags/$version/")"
+          case "$code" in 200) on=true ;; 404) on=false ;; *) echo "::error::WordPress.org answered $code"; exit 1 ;; esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "on_wporg=$on" >> "$GITHUB_OUTPUT"
+      - name: Build the zip
+        run: |
+          python3 -I bin/build-zip.py
+          cp "dist/tradu-${{ steps.info.outputs.version }}.zip" dist/tradu.zip
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.info.outputs.version }}
+        run: |
+          printf '\n**Install:** download `tradu.zip` below and upload it in WordPress under Plugins → Add New → Upload Plugin, or get Tradu from [WordPress.org](https://wordpress.org/plugins/tradu/).\n' >> notes.md
+          gh release create "$GITHUB_REF_NAME" "dist/tradu-$VERSION.zip" dist/tradu.zip --verify-tag --title "Tradu $VERSION" --notes-file notes.md
+
+  wordpress-org:
+    name: WordPress.org
+    needs: github
+    if: needs.github.outputs.on_wporg == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: wordpress-org
+      url: https://wordpress.org/plugins/tradu/
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion rsync unzip >/dev/null
+      - name: Send the released zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.github.outputs.version }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          [ -n "$SVN_USERNAME" ] && [ -n "$SVN_PASSWORD" ] || { echo "::error::Set SVN_USERNAME and SVN_PASSWORD in the wordpress-org environment, then re-run this job"; exit 1; }
+          gh release download "$GITHUB_REF_NAME" -p "tradu-$VERSION.zip" -D dist
+          bash bin/deploy-wporg.sh "dist/tradu-$VERSION.zip" "$VERSION"

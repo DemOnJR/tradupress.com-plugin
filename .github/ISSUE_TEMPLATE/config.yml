@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question about using Tradu
+    url: https://wordpress.org/support/plugin/tradu/
+    about: Ask in the WordPress.org support forum.
+  - name: Documentation
+    url: https://tradupress.com/docs
+    about: Setup and guides.
+  - name: Report a security problem
+    url: https://github.com/DemOnJR/tradupress.com-plugin/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
